@@ -1,0 +1,333 @@
+{
+  "id": "no-one-survived",
+  "name": "No One Survived Dedicated Server",
+  "version": "1.0.0",
+  "author": "Shenniko",
+  "description": "WindowsGSH module for installing, configuring, launching, and backing up a No One Survived dedicated server.",
+  "url": "https://github.com/WindowsGSH/WindowsGSH.NoOneSurvived",
+  "homepage": "https://store.steampowered.com/news/app/1963370/view/3714965613435374564",
+  "repository": "https://github.com/WindowsGSH/WindowsGSH.NoOneSurvived",
+  "sourceUrl": "https://github.com/WindowsGSH/WindowsGSH.NoOneSurvived",
+  "color": "#6B7F45",
+  "moduleApiVersion": "1.0",
+  "minimumWindowsGshVersion": "0.1.0",
+  "type": "csharp",
+  "entry": "WindowsGSH.Modules.NoOneSurvived.NoOneSurvivedModule",
+  "steam": {
+    "appId": "2329680",
+    "anonymous": false,
+    "validate": true
+  },
+  "entryPoints": {
+    "start": "WRSHServer.exe",
+    "processName": "WRSHServer"
+  },
+  "runtime": {
+    "allowsEmbeddedConsole": false,
+    "portIncrements": 1,
+    "queryProtocol": "A2S",
+    "defaultArguments": "-Port={network.port} -QueryPort={network.queryPort} {server.additionalArguments}",
+    "stop": {
+      "strategy": "closeWindow",
+      "waitMilliseconds": 5000,
+      "killAfterTimeout": true
+    }
+  },
+  "capabilities": {
+    "directConnection": true
+  },
+  "configFields": [
+    {
+      "key": "network.port",
+      "label": "Game Port",
+      "type": "Port",
+      "defaultValue": 7777,
+      "required": true,
+      "minimum": 1,
+      "maximum": 65535,
+      "group": "Network",
+      "description": "UDP game port passed to WRSHServer.exe as -Port."
+    },
+    {
+      "key": "network.queryPort",
+      "label": "Query Port",
+      "type": "Port",
+      "defaultValue": 27015,
+      "required": true,
+      "minimum": 1,
+      "maximum": 65535,
+      "group": "Network",
+      "description": "Steam server query port passed to WRSHServer.exe as -QueryPort."
+    },
+    {
+      "key": "server.saveName",
+      "label": "Save Name",
+      "type": "Text",
+      "defaultValue": "MySave",
+      "required": true,
+      "group": "Server",
+      "description": "Archive name and the default archive loaded by the server."
+    },
+    {
+      "key": "server.name",
+      "label": "Server Name",
+      "type": "Text",
+      "defaultValue": "No One Survived Dedicated Server",
+      "required": true,
+      "group": "Server"
+    },
+    {
+      "key": "server.map",
+      "label": "Map",
+      "type": "Select",
+      "defaultValue": "Map01",
+      "options": [
+        "Map01",
+        "Map02"
+      ],
+      "group": "Server",
+      "description": "Map01 is the large map; Map02 is the small map."
+    },
+    {
+      "key": "server.needPassword",
+      "label": "Require Join Password",
+      "type": "Boolean",
+      "defaultValue": false,
+      "group": "Server"
+    },
+    {
+      "key": "server.password",
+      "label": "Join Password",
+      "type": "Password",
+      "defaultValue": "",
+      "group": "Server",
+      "visibleWhen": {
+        "key": "server.needPassword",
+        "isTruthy": true
+      }
+    },
+    {
+      "key": "server.maxPlayers",
+      "label": "Max Players",
+      "type": "Number",
+      "defaultValue": 10,
+      "required": true,
+      "minimum": 2,
+      "maximum": 50,
+      "group": "Server"
+    },
+    {
+      "key": "server.zombiesPerWave",
+      "label": "Zombies Per Wave",
+      "type": "Number",
+      "defaultValue": 50,
+      "minimum": 25,
+      "maximum": 100,
+      "group": "Server"
+    },
+    {
+      "key": "server.region",
+      "label": "Region",
+      "type": "Select",
+      "defaultValue": "All",
+      "options": [
+        "All",
+        "AF",
+        "AS",
+        "EU",
+        "NA",
+        "OC",
+        "SA"
+      ],
+      "group": "Server",
+      "description": "All, Africa, Asia, Europe, North America, Oceania, or South America."
+    },
+    {
+      "key": "server.adminPassword",
+      "label": "Admin Password",
+      "type": "Password",
+      "defaultValue": "",
+      "group": "Server"
+    },
+    {
+      "key": "game.zombieAttack",
+      "label": "Enable Zombie Tide",
+      "type": "Boolean",
+      "defaultValue": true,
+      "group": "Zombies"
+    },
+    {
+      "key": "game.giftBagForNovices",
+      "label": "Novice Gift Package",
+      "type": "Boolean",
+      "defaultValue": false,
+      "group": "Rules"
+    },
+    {
+      "key": "game.zombieAttackDay",
+      "label": "Zombie Tide Day",
+      "type": "Number",
+      "defaultValue": 7,
+      "minimum": 1,
+      "maximum": 30,
+      "group": "Zombies"
+    },
+    {
+      "key": "game.attackZombieNum",
+      "label": "Zombie Tide Size",
+      "type": "Number",
+      "defaultValue": 2,
+      "minimum": 1,
+      "maximum": 5,
+      "group": "Zombies"
+    },
+    {
+      "key": "game.zombieNum",
+      "label": "Map Zombie Density",
+      "type": "Number",
+      "defaultValue": 2,
+      "minimum": 1,
+      "maximum": 3,
+      "group": "Zombies"
+    },
+    {
+      "key": "game.runZombiePercent",
+      "label": "Running Zombie Percentage",
+      "type": "Number",
+      "defaultValue": 0.5,
+      "minimum": 0,
+      "maximum": 1,
+      "group": "Zombies"
+    },
+    {
+      "key": "game.zombieStrength",
+      "label": "Zombie Strength",
+      "type": "Number",
+      "defaultValue": 1,
+      "minimum": 0,
+      "maximum": 3,
+      "group": "Zombies"
+    },
+    {
+      "key": "game.yearDay",
+      "label": "Days Per Year",
+      "type": "Number",
+      "defaultValue": 40,
+      "minimum": 1,
+      "group": "World"
+    },
+    {
+      "key": "game.permanentDeath",
+      "label": "Permanent Death",
+      "type": "Boolean",
+      "defaultValue": false,
+      "group": "Rules"
+    },
+    {
+      "key": "game.materialNum",
+      "label": "Material Quantity",
+      "type": "Number",
+      "defaultValue": 1,
+      "minimum": 0,
+      "maximum": 3,
+      "group": "World"
+    },
+    {
+      "key": "game.itemSpawn",
+      "label": "Material Refresh Days",
+      "type": "Number",
+      "defaultValue": 15,
+      "minimum": 0,
+      "group": "World"
+    },
+    {
+      "key": "game.virusFatalityRate",
+      "label": "Virus Fatality Rate",
+      "type": "Number",
+      "defaultValue": 0.5,
+      "minimum": 0,
+      "maximum": 1,
+      "group": "Rules"
+    },
+    {
+      "key": "game.npcItemSpawn",
+      "label": "Merchant Refresh Days",
+      "type": "Number",
+      "defaultValue": 5,
+      "minimum": 0,
+      "group": "World"
+    },
+    {
+      "key": "game.pvp",
+      "label": "PvP",
+      "type": "Boolean",
+      "defaultValue": false,
+      "group": "Rules"
+    },
+    {
+      "key": "game.dayLength",
+      "label": "Day Length",
+      "type": "Select",
+      "defaultValue": "90",
+      "options": [
+        "45",
+        "90",
+        "120"
+      ],
+      "group": "World",
+      "description": "Length of an in-game day in minutes."
+    },
+    {
+      "key": "game.specialZombie",
+      "label": "Special Zombies",
+      "type": "Boolean",
+      "defaultValue": true,
+      "group": "Zombies",
+      "description": "Setting shown in the official example Game.ini."
+    },
+    {
+      "key": "server.additionalArguments",
+      "label": "Additional Arguments",
+      "type": "CommandLine",
+      "defaultValue": "",
+      "group": "Launch"
+    }
+  ],
+  "ports":   [
+      {
+          "id":  "game",
+          "name":  "Game Port",
+          "protocol":  "udp",
+          "configField":  "network.port",
+          "required":  true
+      },
+      {
+          "id":  "query",
+          "name":  "Query Port",
+          "protocol":  "udp",
+          "configField":  "network.queryPort"
+      }
+  ],
+  "backupTargets": [
+    {
+      "key": "config",
+      "label": "Configuration",
+      "path": "WRSH\\Saved\\Config\\WindowsServer",
+      "type": "directory",
+      "required": true
+    },
+    {
+      "key": "saves",
+      "label": "Saved Data",
+      "path": "WRSH\\Saved\\SaveGames",
+      "type": "directory"
+    },
+    {
+      "key": "logs",
+      "label": "Logs",
+      "path": "WRSH\\Saved\\Logs",
+      "type": "directory"
+    }
+  ],
+  "addons": []
+}
